@@ -215,7 +215,7 @@ summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:46px}
 </section>
 </main>
 <div id="toast" role="status"></div>
-<footer>Salário Brasil • Dados oficiais do Novo CAGED (nov/2025–out/2026, CC BY 4.0).<br>Fonte: Benway / Ministério do Trabalho e Emprego. Os valores são referência, não garantia de salário.</footer>
+<footer>Salário Brasil • Dados oficiais do Novo CAGED (nov/2025–out/2026, CC BY 4.0) e RAIS 2025.<br>Fontes: Benway / Ministério do Trabalho e Emprego. Os valores são referência, não garantia de salário.</footer>
 <script src="ufdata.js"></script>
 <script>
 const states=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
@@ -312,6 +312,7 @@ el.innerHTML=`<h2 style="display:flex;align-items:center;gap:8px">${esc(nome)}<b
 ${renderAdmDesl(nome,uf)}
 ${renderUfTable(nome,uf)}
 <h3>Carteira assinada, Brasil, 2026</h3>${c?`<div>Entraram: <b>${c[1].toLocaleString('pt-BR')}</b></div><div class="bar"><span style="width:100%"></span></div><p class="note">Fonte: salario.com.br, Novo CAGED.</p>`:vazio('Entradas: sem dado.')}${vazio('Saídas: sem dado.')}</div>
+${renderRais(uf)}
 <div class="card local"><span class="selo amarelo">Cadastros neste aparelho</span><p><b>Não é média oficial.</b> Estes cadastros ficam só neste navegador.</p>${painelSal(ord)}${extra}</div>
 <div class="card"><h2>Aumento do salário</h2>${vazio('Sem dado. Falta o valor do ano anterior.')}</div>
 <div class="card"><h2>Último concurso</h2>${vazio('Sem dado deste cargo. Para cargo público, abra os dados de referência: o CNU é de 2025.')}</div>`;document.getElementById('ref').hidden=false};
@@ -324,6 +325,10 @@ const cadKey='salarioBrasilCadastro';
 function checkCadastro(){const cad=JSON.parse(localStorage.getItem(cadKey)||'null');if(cad){document.getElementById('cadastroOverlay').style.display='none';const emailField=document.getElementById('qEmail');if(emailField){emailField.value=cad.email;emailField.parentElement.style.display='none'}updateUsage();return}document.getElementById('cadastroOverlay').style.display='flex'}
 document.getElementById('cadBtn').onclick=()=>{const nome=document.getElementById('cadNome').value.trim();const email=document.getElementById('cadEmail').value.trim().toLowerCase();const errEl=document.getElementById('cadErro');if(!nome){errEl.textContent='Digite seu nome.';errEl.style.display='block';return}if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){errEl.textContent='Digite um e-mail válido.';errEl.style.display='block';return}localStorage.setItem(cadKey,JSON.stringify({nome,email,data:new Date().toISOString()}));document.getElementById('cadastroOverlay').style.display='none';const emailField=document.getElementById('qEmail');if(emailField){emailField.value=email;emailField.parentElement.style.display='none'}updateUsage();toast('Bem-vindo, '+nome+'!')};
 checkCadastro();renderFavs();
+const raisUF={AC:4232,AL:3573,AP:5221,AM:4228,BA:3647,CE:3566,DF:7361,ES:3837,GO:4078,MA:3852,MT:4539,MS:4340,MG:3858,PA:3970,PB:3604,PR:4301,PE:3722,PI:3691,RJ:4759,RN:3604,RS:4506,RO:3851,RR:5045,SC:4481,SP:5004,SE:3856,TO:4222};
+const raisSetor=[['Administração Pública',6953],['Atividades Financeiras',9791],['Informação e Comunicação',7160],['Indústrias Extrativas',9039],['Eletricidade e Gás',9293],['Atividades Profissionais e Técnicas',5063],['Educação',5698],['Indústrias de Transformação',4265],['Construção',3451],['Comércio',3064],['Alojamento e Alimentação',2435],['Saúde e Serviços Sociais',4022],['Transporte e Armazenagem',4057],['Agropecuária',3081],['Outros Serviços',3410]].sort((a,b)=>b[1]-a[1]);
+const raisBrasil=4434;
+function renderRais(uf){const ufVal=uf?raisUF[uf]:null;const max=raisSetor[0][1];let h=`<div class="card oficial" style="border-left-color:#1565d8"><span class="selo" style="background:#1565d8;color:#fff">RAIS 2025 — Remuneração média</span><div class="stats"><div class="stat"><strong>${money(raisBrasil)}</strong>média Brasil</div>${ufVal?`<div class="stat"><strong>${money(ufVal)}</strong>média ${uf}</div>`:''}</div>`;h+=`<h3>Remuneração por setor econômico</h3><p class="sub">Remuneração real média em dez/2025. Fonte: RAIS/MTE, divulgação abr/2026.</p>`;h+=raisSetor.map(([n,v])=>`<div class="row"><span>${n}</span><b>${money(v)}</b></div><div class="bar"><span style="width:${v/max*100}%;background:#1565d8"></span></div>`).join('');h+=`<p class="note">Fonte: RAIS 2025, Ministério do Trabalho e Emprego. Divulgação: Abril de 2026.</p></div>`;return h}
 // Pix BR Code generator
 function pixCRC16(str){let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
 function pixTLV(id,val){return id+String(val.length).padStart(2,'0')+val}

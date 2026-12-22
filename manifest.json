@@ -1,0 +1,17 @@
+{
+  "name": "Salário Brasil",
+  "short_name": "Salário Brasil",
+  "description": "Pesquisa salarial de 307 profissões com dados oficiais do Novo CAGED e RAIS 2025.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5fc",
+  "theme_color": "#2b2a8c",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

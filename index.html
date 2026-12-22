@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salário Brasil — Salários por Profissão com Dados Oficiais CAGED</title>
+<meta name="description" content="Descubra salários de 307 profissões em todos os estados do Brasil. Dados oficiais do Novo CAGED: mediana salarial, admissões e desligamentos. Grátis.">
+<meta name="theme-color" content="#2b2a8c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+<style>
+:root{--green:#155b45;--mint:#e9f4ef;--ink:#17231e;--muted:#66736c;--line:#dce6e0;--bg:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
+header{background:var(--green);color:white;padding:25px 18px 30px}header .wrap,main{max-width:960px;margin:auto}
+.brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:700}
+h1{font-size:clamp(27px,5vw,40px);margin:8px 0}header p{margin:0;color:#e2f1e9}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+nav button{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:999px;padding:10px 14px;cursor:pointer}
+nav button.active{background:white;color:var(--green);font-weight:700}
+main{padding:22px 16px 50px}.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #183d2b08}
+h2{font-size:22px;margin:0 0 6px}.sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;color:var(--ink)}
+.field{margin-bottom:13px}.full{grid-column:1/-1}
+.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:13px 18px;font-weight:700;cursor:pointer}
+.secondary{background:var(--mint);color:var(--green);border:0;border-radius:11px;padding:12px 15px;font-weight:700;cursor:pointer}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.stat{background:var(--mint);border-radius:12px;padding:12px 15px;flex:1;min-width:130px}
+.stat strong{display:block;font-size:22px;color:var(--green)}
+.result{border-top:1px solid var(--line);padding:14px 0}.result:first-child{border-top:0}
+.result strong{font-size:17px}.tag{display:inline-block;background:var(--mint);color:var(--green);padding:4px 8px;border-radius:99px;font-size:12px;margin:4px 4px 0 0}
+.bar{height:9px;background:#e8eee9;border-radius:99px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:#3b9a70}
+.empty{padding:18px;background:#f7faf8;border:1px dashed #c8d8ce;border-radius:12px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}header{padding-top:20px}}
+.result strong{font-size:18px}.result .tag{font-size:13px}
+button{min-height:46px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.primary{width:100%}
+#toast{position:fixed;left:16px;right:16px;bottom:90px;max-width:480px;margin:auto;background:var(--ink);color:#fff;padding:14px 16px;border-radius:12px;display:none;z-index:20}
+@media(max-width:620px){
+header h1{font-size:30px}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;gap:4px;flex-wrap:nowrap;background:#fff;border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));z-index:10}
+nav button{flex:1;border:0;background:transparent;color:var(--muted);font-size:12px;padding:8px 4px;border-radius:12px}
+nav button.active{background:var(--mint);color:var(--green)}
+body{padding-bottom:80px}.card{padding:16px}}
+
+:root{--green:#2b2a8c;--mint:#eceafd;--ink:#191833;--muted:#62617a;--line:#dddbee;--bg:#f6f5fc}
+header{background:var(--green);border-bottom:8px solid #ffc933}h1{font-weight:900;letter-spacing:-.02em}header p{color:#e4e3ff}
+.card{box-shadow:none;border-radius:14px}.primary{background:#ffc933;color:#191833}
+.bar span{background:#5b58d6}.result,.stat,footer{color:var(--ink)}footer{color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row b{white-space:nowrap;color:var(--green)}
+#tabela{max-height:420px;overflow:auto}
+#grafico{max-width:520px;max-height:300px;overflow:auto;font-size:14px}#grafico .result{padding:8px 0}#tabela{max-height:300px}
+.card.oficial{border-left:6px solid #6b3fc9}.card.local{border-left:6px solid #e5a800}
+.selo{display:inline-block;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.roxo{background:#6b3fc9;color:#fff}.amarelo{background:#ffd54a;color:#191833}.cinza{background:#e4e3ec;color:#191833}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:46px}
+#cadastroOverlay{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center}
+#cadastroOverlay .cad-box{background:#fff;border-radius:16px;padding:32px 24px;max-width:380px;width:90%;box-shadow:0 4px 24px #0001;text-align:center}
+#cadastroOverlay h2{margin:0 0 4px;color:var(--green);font-size:22px}
+#cadastroOverlay .sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+#cadastroOverlay label{display:block;text-align:left;font-size:13px;font-weight:700;margin:12px 0 4px}
+#cadastroOverlay input{width:100%;padding:12px;border:2px solid var(--line);border-radius:8px;font-size:15px;box-sizing:border-box}
+#cadastroOverlay input:focus{border-color:var(--green);outline:none}
+#cadastroOverlay .cad-btn{width:100%;margin-top:20px;padding:14px;border:0;border-radius:8px;background:var(--green);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+#cadastroOverlay .cad-err{color:#c75a00;font-size:12px;margin:4px 0 0;display:none}
+</style>
+</head>
+<body>
+<div id="cadastroOverlay">
+ <div class="cad-box">
+  <h2>Bem-vindo ao Salário Brasil</h2>
+  <p class="sub">Cadastre-se grátis para pesquisar salários de 307 profissões.</p>
+  <label for="cadNome">Seu nome</label>
+  <input id="cadNome" type="text" placeholder="Ex.: Maria Silva">
+  <label for="cadEmail">Seu e-mail</label>
+  <input id="cadEmail" type="email" placeholder="seu@email.com">
+  <p id="cadErro" class="cad-err"></p>
+  <button class="cad-btn" id="cadBtn">Entrar grátis</button>
+  <p style="margin:16px 0 0;font-size:11px;color:var(--muted)">Seus dados ficam salvos apenas neste aparelho.</p>
+ </div>
+</div>
+<header><div class="wrap">
+  <div class="brand">Pesquisa salarial colaborativa</div>
+  <h1>Salário Brasil</h1>
+  <p>Descubra, cadastre e compare salários por profissão, cidade e empresa.</p>
+  <nav>
+    <button class="active" data-tab="buscar">Pesquisar</button>
+    <button data-tab="cadastrar">Cadastrar</button>
+    <button data-tab="comparar">Comparar</button>
+    <button data-tab="premium">Premium</button>
+    <button data-tab="privacidade">Privacidade</button>
+  </nav>
+</div></header>
+<main>
+<section id="buscar" class="panel active">
+ <div class="card"><h2>Pesquisar profissão</h2>
+ <div class="field"><label for="pProf">Profissão</label><input id="pProf" list="lista" placeholder="Ex.: Professor"></div>
+ <div class="field"><label for="pUF">Estado</label><select id="pUF"><option value="">Brasil</option></select></div>
+ <div class="field"><label for="pCid">Cidade</label><input id="pCid" placeholder="Opcional"></div>
+ <div class="field"><label for="pNivel">Experiência</label><select id="pNivel"><option value="">Todas</option><option>Júnior</option><option>Pleno</option><option>Sênior</option><option>Especialista</option></select></div><div class="field"><label for="pModo">Modalidade</label><select id="pModo"><option value="">Todas</option><option>Presencial</option><option>Híbrido</option><option>Remoto</option></select></div><div class="field"><label for="pCid2">Comparar com outra cidade</label><input id="pCid2" placeholder="Opcional"></div><button class="primary" id="pBtn">Pesquisar</button></div>
+ <div id="favSection" style="margin-bottom:12px"></div>
+ <div id="painel" aria-live="polite"><div class="empty">Pesquise uma profissão. Os gráficos e números só aparecem depois da pesquisa.</div></div>
+ <details id="ref" hidden><summary>Dados de referência antigos (CNU 2025 e variação salarial) <span class="selo cinza">Referência</span></summary>
+ <div class="card"><h2>Disputa do CNU 2025</h2><div class="empty">Atenção: estes números são de 2025, não de 2026. Não há no app uma edição de 2026 desse concurso. Use só como referência do passado.</div><p class="sub" style="margin-top:12px">Inscritos por vaga em cada bloco.</p><div id="cnu"></div><p class="note">Fonte: Ache Concursos, com dados do Ministério da Gestão.</p></div>
+ <div class="card"><h2>Salários que subiram e caíram</h2><p class="sub"><b style="color:#1565d8">▲ Azul: subiu</b> &nbsp; <b style="color:#c75a00">▼ Laranja: caiu</b></p><div id="variacao"></div><p class="note">Média salarial de cargos técnicos, jul/2025 a jun/2026. Fonte: IBETP, com dados do Novo CAGED.</p></div>
+ </details>
+ <div hidden>
+ <div class="card">
+  <h2>Encontre salários</h2><p class="sub">Pesquise por cargo, estado, cidade ou local de trabalho.</p>
+  <div class="grid">
+   <div class="field"><label for="qCargo">Profissão ou cargo</label><input id="qCargo" placeholder="Ex.: Professor"></div>
+   <div class="field"><label for="qEstado">Estado</label><select id="qEstado"><option value="">Todos os estados</option></select></div>
+   <div class="field"><label for="qCidade">Cidade</label><input id="qCidade" placeholder="Ex.: Salvador"></div>
+   <div class="field" hidden><label for="qEmpresa">Local de trabalho (opcional)</label><input id="qEmpresa" placeholder="Nome informado pela pessoa"></div>
+  </div>
+  <div class="field" id="emailField"><label for="qEmail">Seu e-mail (para pesquisas grátis)</label><input id="qEmail" type="email" placeholder="seu@email.com" style="text-transform:lowercase"></div>
+  <button class="primary" id="searchBtn">Pesquisar salários</button>
+  <p class="note" id="usage">Você tem 5 pesquisas grátis por e-mail. Assine o Premium para pesquisas ilimitadas.</p>
+ </div>
+ <div class="card"><h2>Salário por profissão</h2><p class="sub">307 profissões. Mediana do salário de admissão CLT no Brasil. Fonte: Benway, com dados do Novo CAGED (CC BY 4.0).</p><input id="filtro" type="search" aria-label="Buscar profissão" placeholder="Digite a profissão" list="lista"><datalist id="lista"></datalist><button class="primary" id="buscarProf" style="margin:10px 0">Buscar profissão</button><div id="tabela" aria-live="polite"></div></div>
+ <div class="card"><h2>Profissões que mais contrataram em 2026</h2><p class="sub">Contratações com carteira assinada. Fonte: salario.com.br, com dados do Novo CAGED. Não mostra saídas nem concursos.</p><div id="grafico"></div></div>
+ 
+ <div class="card"><h2>Resultados</h2><p class="sub">Os valores abaixo vêm de cadastros de demonstração ou de participantes, não são médias oficiais.</p><div id="results"><div class="empty">Faça uma pesquisa para ver os resultados.</div></div></div>
+</div>
+</section>
+<section id="cadastrar" class="panel">
+ <div class="card">
+  <h2>Compartilhe sua informação salarial</h2><div class="card local"><span class="selo amarelo">Cadastros neste aparelho</span><ul><li>O que você cadastrar fica <b>apenas neste aparelho</b>.</li><li>Aparece na pesquisa com este selo amarelo.</li><li><b>Não se mistura</b> com o dado oficial do CAGED.</li></ul></div>
+  <form id="salaryForm" class="grid">
+   <div class="field"><label for="cargo">Profissão / cargo *</label><input id="cargo" required placeholder="Ex.: Coordenador pedagógico"></div>
+   <div class="field"><label for="salario">Salário mensal bruto em R$ *</label><input id="salario" required type="number" min="1" step="0.01" placeholder="Ex.: 4500"></div>
+   <div class="field"><label for="estado">Estado *</label><select id="estado" required><option value="">Selecione</option></select></div>
+   <div class="field"><label for="cidade">Cidade *</label><input id="cidade" required placeholder="Ex.: Salvador"></div>
+   <div class="field"><label for="empresa">Nome do local onde trabalha</label><input id="empresa" placeholder="Opcional — não será publicado sem agregação"></div>
+   <div class="field"><label for="tempo">Tempo na empresa</label><select id="tempo"><option value="">Selecione</option><option>Menos de 1 ano</option><option>1 a 2 anos</option><option>3 a 5 anos</option><option>6 a 10 anos</option><option>Mais de 10 anos</option></select></div>
+   <div class="field"><label for="vinculo">Tipo de vínculo</label><select id="vinculo"><option>CLT</option><option>PJ</option><option>Servidor público</option><option>Autônomo</option><option>Outro</option></select></div>
+   <div class="field"><label for="jornada">Jornada semanal (horas)</label><input id="jornada" type="number" min="1" max="100" placeholder="Ex.: 40"></div>
+   <div class="field full"><label><input id="consent" type="checkbox" required style="width:auto"> Autorizo o uso destas informações para pesquisa salarial, conforme a política de privacidade (aba Privacidade).</label></div>
+   <div class="full"><button class="primary" type="submit">Enviar cadastro</button></div>
+  </form>
+  <p class="note">Protótipo: não envie dados pessoais ou informações confidenciais. Antes de lançar, será necessário implementar política de privacidade, base legal, segurança, controle de acesso e regras para evitar identificação de pessoas.</p>
+ </div>
+</section>
+<section id="comparar" class="panel">
+ <div class="card"><h2>Comparar duas profissões</h2><p class="sub">Compare salários oficiais (CAGED) de duas profissões lado a lado.</p>
+ <div class="grid">
+  <div class="field"><label for="compareCargo">Profissão 1</label><input id="compareCargo" placeholder="Ex.: Professor"></div>
+  <div class="field"><label for="compareCargo2">Profissão 2</label><input id="compareCargo2" placeholder="Ex.: Enfermeiro"></div>
+  <div class="field"><label for="compareEstado">Estado</label><select id="compareEstado"><option value="">Brasil</option></select></div>
+ </div>
+ <button class="primary" id="compareBtn">Comparar</button><div id="comparison" style="margin-top:18px"><div class="empty">Informe duas profissões para comparar.</div></div>
+ </div>
+</section>
+<section id="premium" class="panel">
+ <div class="card"><h2>Salário Brasil Premium</h2><p class="sub">Desbloqueie pesquisas ilimitadas e todos os recursos do app.</p>
+ <div class="stats"><div class="stat"><strong>5</strong>pesquisas grátis</div><div class="stat"><strong>R$ 9,90</strong>por mês</div></div>
+ <h3 style="margin:16px 0 8px">O que você ganha:</h3>
+ <ul style="margin:0 0 16px;padding-left:20px;line-height:2">
+  <li><b>Pesquisas ilimitadas</b> de salários</li>
+  <li><b>Salário por estado</b> — 27 estados com dados oficiais</li>
+  <li><b>Comparar profissões</b> lado a lado</li>
+  <li><b>Ranking completo</b> dos estados que pagam mais</li>
+  <li><b>Admissões e desligamentos</b> detalhados</li>
+  <li><b>Favoritos ilimitados</b></li>
+ </ul>
+ <div class="card" style="background:#fffbe6;border:2px solid #ffc933;text-align:center;padding:20px">
+  <h3 style="margin:0 0 8px">Pague via Pix — R$ 9,90/mês</h3>
+  <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Pague o Pix e envie o comprovante para receber seu código.</p>
+  <div style="background:#fff;border-radius:12px;padding:16px;margin:0 auto 12px;max-width:300px">
+   <img id="pixQr" width="200" height="200" style="margin:0 auto 12px;border-radius:8px;display:block" alt="QR Code Pix">
+   <p style="margin:0;font-size:14px"><b>Chave Pix (e-mail):</b></p>
+   <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+    <code id="pixKey" style="flex:1;background:var(--mint);padding:8px 12px;border-radius:8px;font-size:14px;word-break:break-all">deatonescola@gmail.com</code>
+    <button onclick="navigator.clipboard.writeText('deatonescola@gmail.com');toast('Chave Pix copiada!')" style="border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:13px;white-space:nowrap">Copiar</button>
+   </div>
+   <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">Valor: <b>R$ 9,90</b> • Nome: Salário Brasil Premium</p>
+  </div>
+  <div style="background:#f6f5fc;border-radius:12px;padding:16px;margin:0 auto 12px;max-width:300px;text-align:left">
+   <p style="margin:0 0 8px;font-weight:700;font-size:14px">Como ativar:</p>
+   <ol style="margin:0;padding-left:20px;font-size:13px;line-height:1.8;color:var(--ink)">
+    <li>Escaneie o QR Code ou copie a chave Pix</li>
+    <li>Pague <b>R$ 9,90</b> no app do banco</li>
+    <li>Envie o comprovante para <b>deatonescola@gmail.com</b></li>
+    <li>Receba seu <b>código de ativação</b> por e-mail</li>
+   </ol>
+  </div>
+  <div style="margin:12px auto;max-width:300px">
+   <label for="codigoAtivacao" style="font-size:13px;font-weight:700;display:block;text-align:left;margin-bottom:4px">Já tem o código? Cole aqui:</label>
+   <input id="codigoAtivacao" type="text" placeholder="CÓDIGO DE ATIVAÇÃO" style="width:100%;padding:14px;border:2px solid var(--line);border-radius:8px;font-size:16px;text-align:center;letter-spacing:3px;text-transform:uppercase;box-sizing:border-box">
+   <p id="codigoErro" style="margin:6px 0 0;font-size:12px;color:#c75a00;display:none">Código inválido.</p>
+  </div>
+  <p style="margin:12px 0 0;font-size:12px;color:var(--muted)">Após o pagamento, você recebe o código em até 24h.</p>
+ </div>
+ </div>
+</section>
+<section id="privacidade" class="panel">
+ <div class="card"><h2>Seus dados</h2><p class="sub">Tudo o que você cadastra fica só neste aparelho. O app não envia nada para servidor.</p>
+ <button class="secondary" id="apagar">Apagar meus cadastros deste aparelho</button></div>
+ <div class="card"><h2>Política de privacidade</h2>
+ <p><b>O que é guardado:</b> cargo, salário, estado, cidade, local de trabalho (opcional), tempo, vínculo, jornada, experiência, modalidade, benefícios e a contagem de pesquisas.</p>
+ <p><b>Para que serve:</b> mostrar e comparar salários neste protótipo.</p>
+ <p><b>Onde fica:</b> no armazenamento do navegador ou do app. Quem usar este aparelho pode ver os cadastros.</p>
+ <p><b>Compartilhamento:</b> não há. O local de trabalho não aparece nos resultados.</p>
+ <p><b>Seus direitos (LGPD):</b> você pode apagar seus cadastros pelo botão desta tela. A contagem de pesquisas continua guardada.</p>
+ <p class="note">Versão de dezembro de 2026. Antes de lançar com dados online, inclua o responsável pelo app e um e-mail de contato e peça revisão de um advogado.</p></div>
+ <div class="card"><h2>Termos de uso</h2><ul>
+ <li>Cadastre só informações verdadeiras e sobre você.</li>
+ <li>Não escreva nomes, documentos, telefones ou informações confidenciais.</li>
+ <li>Não use o app para identificar ou expor outras pessoas.</li>
+ <li>Os valores são referência, não garantia de salário nem piso da categoria.</li>
+ <li>Este é um protótipo e pode ter erros. O Premium é só demonstração e não cobra nada.</li></ul></div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<footer>Salário Brasil • Dados oficiais do Novo CAGED (nov/2025–out/2026, CC BY 4.0).<br>Fonte: Benway / Ministério do Trabalho e Emprego. Os valores são referência, não garantia de salário.</footer>
+<script src="ufdata.js"></script>
+<script>
+const states=['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+function getUfData(nome){const e=typeof ufData!=='undefined'&&ufData.find(r=>norm(r[0])===norm(nome));return e?e[1]:[]}
+function ufSalario(nome,uf){const d=getUfData(nome),r=d.find(x=>x[0]===uf);return r?{s:r[1],a:r[2],d:r[3]}:null}
+function ufBrasil(nome){const d=getUfData(nome);if(!d.length)return null;const br=typeof ufData!=='undefined'&&ufData.find(r=>norm(r[0])===norm(nome));if(!br)return null;return null}
+function renderUfTable(nome,ufSel){const d=getUfData(nome);if(!d.length)return vazio('Sem dado por estado.');const sorted=[...d].sort((a,b)=>b[1]-a[1]),max=sorted[0][1];return `<h3>Salário por estado</h3><p class="sub">Mediana do salário de admissão CLT. Fonte: Benway, Novo CAGED (nov/2025–out/2026, CC BY 4.0).</p><div style="max-height:350px;overflow:auto">`+sorted.map(([u,s,a,dl])=>`<div class="row${u===ufSel?' style="background:#eceafd;font-weight:700"':''}""><span>${u}</span><b>${money(s)}</b><span style="font-size:12px;color:var(--muted)">↑${a.toLocaleString('pt-BR')} ↓${dl.toLocaleString('pt-BR')}</span></div>`).join('')+`</div>`}
+function renderAdmDesl(nome,ufSel){const d=getUfData(nome);if(!d.length)return '';const r=ufSel?d.find(x=>x[0]===ufSel):null;const totalAdm=d.reduce((s,x)=>s+x[2],0),totalDesl=d.reduce((s,x)=>s+x[3],0);let html=`<h3>Admissões e desligamentos</h3>`;if(r){html+=`<div class="stats"><div class="stat"><strong>↑ ${r[2].toLocaleString('pt-BR')}</strong>admissões em ${ufSel}</div><div class="stat"><strong>↓ ${r[3].toLocaleString('pt-BR')}</strong>desligamentos em ${ufSel}</div><div class="stat"><strong>${(r[2]-r[3]>0?'+':'')+(r[2]-r[3]).toLocaleString('pt-BR')}</strong>saldo em ${ufSel}</div></div>`}html+=`<div class="stats"><div class="stat"><strong>↑ ${totalAdm.toLocaleString('pt-BR')}</strong>admissões no Brasil</div><div class="stat"><strong>↓ ${totalDesl.toLocaleString('pt-BR')}</strong>desligamentos no Brasil</div><div class="stat"><strong>${(totalAdm-totalDesl>0?'+':'')+(totalAdm-totalDesl).toLocaleString('pt-BR')}</strong>saldo no Brasil</div></div>`;html+=`<p class="note">Fonte: Benway, Novo CAGED (nov/2025–out/2026).</p>`;return html}
+for(const id of ['estado','qEstado','compareEstado']){const s=document.getElementById(id);states.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=x;s.appendChild(o)})}
+{const f=document.getElementById('salaryForm'),bt=f.querySelector('button[type=submit],button.primary,button');bt.insertAdjacentHTML('beforebegin',`<div class="field"><label for="fNivel">Experiência</label><select id="fNivel"><option value="">Não informar</option><option>Júnior</option><option>Pleno</option><option>Sênior</option><option>Especialista</option></select></div><div class="field"><label for="fModo">Modalidade</label><select id="fModo"><option value="">Não informar</option><option>Presencial</option><option>Híbrido</option><option>Remoto</option></select></div><div class="field"><label for="fBen">Benefícios</label><input id="fBen" placeholder="Ex.: vale-refeição, plano de saúde"></div>`)}
+const demo=[
+ {cargo:'Professor',salario:3800,estado:'BA',cidade:'Salvador',empresa:'Instituição de ensino A',tempo:'3 a 5 anos',vinculo:'CLT'},
+ {cargo:'Professor',salario:5200,estado:'SP',cidade:'São Paulo',empresa:'Instituição de ensino B',tempo:'6 a 10 anos',vinculo:'CLT'},
+ {cargo:'Coordenador pedagógico',salario:6100,estado:'BA',cidade:'Salvador',empresa:'Instituição de ensino C',tempo:'1 a 2 anos',vinculo:'CLT'},
+ {cargo:'Vendedor',salario:2400,estado:'PE',cidade:'Recife',empresa:'Comércio D',tempo:'1 a 2 anos',vinculo:'CLT'}
+];
+const key='salarioBrasilPrototypeData',usageKey='salarioBrasilPrototypeUsage',premiumKey='salarioBrasilPrototypePremium';
+let records=JSON.parse(localStorage.getItem(key)||'null')||[...demo];
+let premium=localStorage.getItem(premiumKey)==='true';
+function getEmailUsage(email){const all=JSON.parse(localStorage.getItem(usageKey)||'{}');return all[email]||0}
+function setEmailUsage(email,count){const all=JSON.parse(localStorage.getItem(usageKey)||'{}');all[email]=count;localStorage.setItem(usageKey,JSON.stringify(all))}
+const favKey='salarioBrasilFavorites';
+let favs=JSON.parse(localStorage.getItem(favKey)||'[]');
+function saveFavs(){localStorage.setItem(favKey,JSON.stringify(favs))}
+function isFav(nome){return favs.some(f=>norm(f)===norm(nome))}
+function toggleFav(nome){if(isFav(nome)){favs=favs.filter(f=>norm(f)!==norm(nome))}else{favs.push(nome)}saveFavs();renderFavs()}
+function renderFavs(){const el=document.getElementById('favSection');if(!favs.length){el.innerHTML='';return}el.innerHTML=`<div class="card" style="padding:12px 16px"><h3 style="margin:0 0 8px;font-size:15px">Profissões favoritas</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${favs.map(f=>{const o=oficial.find(r=>norm(r[0])===norm(f));return `<button onclick="document.getElementById('pProf').value='${esc(f)}';document.getElementById('pBtn').click()" style="border:1px solid var(--line);background:var(--mint);color:var(--green);border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px;font-weight:600">★ ${esc(f)}${o?' · '+money(o[1]):''}</button>`}).join('')}</div></div>`}
+const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+let toastT;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3500)}
+const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function save(){localStorage.setItem(key,JSON.stringify(records))}
+function updateUsage(){if(premium){document.getElementById('usage').textContent='Premium ativo — pesquisas ilimitadas.';return}const email=getUserEmail();if(email){const used=getEmailUsage(email);const rest=Math.max(0,5-used);document.getElementById('usage').textContent=`Você tem ${rest} de 5 pesquisas grátis restantes.`}else{document.getElementById('usage').textContent='5 pesquisas grátis por e-mail. Assine o Premium para ilimitadas.'}}
+function showResults(list){const el=document.getElementById('results');if(!list.length){el.innerHTML='<div class="empty">Nenhum cadastro encontrado. Tente ampliar os filtros.</div>';return}
+el.innerHTML=list.map(r=>`<div class="result"><strong>${esc(r.cargo)}</strong><div>${esc(r.cidade)} / ${esc(r.estado)} · ${esc(r.vinculo||'Vínculo não informado')}</div><div class="tag">${money(Number(r.salario))} por mês</div><div class="tag">${esc(r.tempo||'Tempo não informado')}</div><div class="note">Cadastro colaborativo ou demonstração</div></div>`).join('')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
+function getUserEmail(){const cad=JSON.parse(localStorage.getItem('salarioBrasilCadastro')||'null');if(cad)return cad.email;const el=document.getElementById('qEmail');return el?el.value.trim().toLowerCase():''}
+document.getElementById('searchBtn').onclick=()=>{const email=getUserEmail();if(!premium&&!email){toast('Faça o cadastro primeiro.');return}if(!premium){const used=getEmailUsage(email);if(used>=5){toast('Limite de 5 pesquisas grátis atingido. Assine o Premium!');document.querySelector('[data-tab="premium"]').click();return}setEmailUsage(email,used+1)}updateUsage();
+const c=norm(document.getElementById('qCargo').value),e=document.getElementById('qEstado').value,city=norm(document.getElementById('qCidade').value),company=norm(document.getElementById('qEmpresa').value);
+showResults(records.filter(r=>(!c||norm(r.cargo).includes(c))&&(!e||r.estado===e)&&(!city||norm(r.cidade).includes(city))&&(!company||norm((r.empresa||'')).includes(company))))};
+document.getElementById('salaryForm').addEventListener('submit',e=>{e.preventDefault();const val=Number(document.getElementById('salario').value);if(!Number.isFinite(val)||val<=0){toast('Informe um salário maior que zero.');return}const r={nivel:document.getElementById('fNivel').value,modo:document.getElementById('fModo').value,beneficios:document.getElementById('fBen').value.trim(),cargo:document.getElementById('cargo').value.trim(),salario:Number(document.getElementById('salario').value),estado:document.getElementById('estado').value,cidade:document.getElementById('cidade').value.trim(),empresa:document.getElementById('empresa').value.trim(),tempo:document.getElementById('tempo').value,vinculo:document.getElementById('vinculo').value,jornada:document.getElementById('jornada').value};records.push(r);save();e.target.reset();toast('Cadastro adicionado a este navegador. Obrigado por contribuir!');document.querySelector('[data-tab="buscar"]').click()});
+document.getElementById('compareBtn').onclick=()=>{const el=document.getElementById('comparison');
+const v1=document.getElementById('compareCargo').value.trim(),v2=document.getElementById('compareCargo2').value.trim(),uf=document.getElementById('compareEstado').value;
+if(!v1||!v2){el.innerHTML='<div class="empty">Informe duas profissões para comparar.</div>';return}
+const o1=oficial.find(r=>norm(r[0])===norm(v1))||oficial.find(r=>norm(r[0]).includes(norm(v1)));
+const o2=oficial.find(r=>norm(r[0])===norm(v2))||oficial.find(r=>norm(r[0]).includes(norm(v2)));
+const n1=o1?o1[0]:v1,n2=o2?o2[0]:v2;
+const s1=o1?o1[1]:null,s2=o2?o2[1]:null;
+const u1=ufSalario(n1,uf),u2=ufSalario(n2,uf);
+const sal1=uf&&u1?u1.s:s1,sal2=uf&&u2?u2.s:s2;
+const max=Math.max(sal1||0,sal2||0)||1;
+const d1=getUfData(n1),d2=getUfData(n2);
+const tAdm1=d1.reduce((s,x)=>s+x[2],0),tDesl1=d1.reduce((s,x)=>s+x[3],0);
+const tAdm2=d2.reduce((s,x)=>s+x[2],0),tDesl2=d2.reduce((s,x)=>s+x[3],0);
+function col(nome,sal,adm,desl,ufR,pct){return `<div style="flex:1;min-width:140px"><h3 style="margin:0 0 8px">${esc(nome)}</h3><div style="font-size:28px;font-weight:900;color:var(--green)">${sal?money(sal):'Sem dado'}</div><div class="bar" style="margin:8px 0"><span style="width:${pct}%"></span></div>${uf&&ufR?`<div class="row"><span>Salário em ${uf}</span><b>${money(ufR.s)}</b></div><div class="row"><span>Admissões ${uf}</span><b>${ufR.a.toLocaleString('pt-BR')}</b></div><div class="row"><span>Desligam. ${uf}</span><b>${ufR.d.toLocaleString('pt-BR')}</b></div>`:`<div class="row"><span>Admissões BR</span><b>${adm.toLocaleString('pt-BR')}</b></div><div class="row"><span>Desligam. BR</span><b>${desl.toLocaleString('pt-BR')}</b></div><div class="row"><span>Saldo</span><b>${(adm-desl>0?'+':'')+(adm-desl).toLocaleString('pt-BR')}</b></div>`}</div>`}
+el.innerHTML=`<div class="card oficial"><span class="selo roxo">Comparação oficial (CAGED)</span><div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px">${col(n1,sal1,tAdm1,tDesl1,u1,(sal1||0)/max*100)}${col(n2,sal2,tAdm2,tDesl2,u2,(sal2||0)/max*100)}</div>${sal1&&sal2?`<p style="margin-top:12px;font-size:14px;color:var(--muted)">Diferença: <b>${money(Math.abs(sal1-sal2))}</b> (${((Math.max(sal1,sal2)/Math.min(sal1,sal2)-1)*100).toFixed(1)}% a mais para ${sal1>sal2?esc(n1):esc(n2)})</p>`:''}<p class="note">Fonte: Benway, Novo CAGED (nov/2025–out/2026, CC BY 4.0).${uf?` Estado: ${uf}.`:' Brasil.'}</p></div>`};
+function tryActivateCode(){const code=document.getElementById('codigoAtivacao').value.trim().toUpperCase();if(!code)return;const validCodes=['SALARIO2025','PREMIUM01','PREMIUM02','PREMIUM03','PREMIUM04','PREMIUM05','PREMIUM06','PREMIUM07','PREMIUM08','PREMIUM09','PREMIUM10'];const usedCodes=JSON.parse(localStorage.getItem('sb_used_codes')||'[]');if(usedCodes.includes(code)){document.getElementById('codigoErro').style.display='block';document.getElementById('codigoErro').textContent='Este código já foi usado.';return}if(!validCodes.includes(code)){document.getElementById('codigoErro').style.display='block';document.getElementById('codigoErro').textContent='Código inválido. Verifique e tente novamente.';return}usedCodes.push(code);localStorage.setItem('sb_used_codes',JSON.stringify(usedCodes));premium=true;localStorage.setItem(premiumKey,'true');document.getElementById('codigoErro').style.display='none';updateUsage();toast('Premium ativado com sucesso!')}
+document.getElementById('codigoAtivacao').addEventListener('keydown',e=>{if(e.key==='Enter')tryActivateCode()});
+document.getElementById('codigoAtivacao').addEventListener('input',function(){if(this.value.trim().length>=8)tryActivateCode()});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>scrollTo(0,0)));
+for(const [ids,btn] of [[['qCargo','qCidade','qEmpresa'],'searchBtn'],[['compareCargo','compareCargo2'],'compareBtn']])ids.forEach(i=>document.getElementById(i).addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();document.getElementById(btn).click()}}));
+const oficial=[['Auxiliar de produção',2020],['Servente',1806],['Motorista de caminhão',2779],['Açougueiro',2090],['Auxiliar de carga e descarga',2025],['Soldador',3248],['Motorista entregador',2300],['Eletricista',2356],['Operador de empilhadeira',2505],['Pintor',2603],['Carpinteiro',2665],['Motorista de carro',2226],['Encarregado de obra',4032],['Motorista de ônibus',2983],['Costureira',1890],['Encanador',2665],['Caldeireiro',3644],['Padeiro',2118],['Serralheiro',2300],['Marceneiro',2200],['Montador',2908],['Torneiro mecânico',2506],['Operador de máquinas',2420],['Ferramenteiro',3600],['Auxiliar de limpeza',1766],['Balconista',1833],['Ajudante de loja',1820],['Auxiliar de cozinha',1837],['Repositor',1841],['Cozinheiro',1930],['Porteiro',2032],['Promotor de vendas',1817],['Garçom',1817],['Vigia',1921],['Motoboy',1700],['Zelador',1887],['Camareira',1848],['Cuidador de idosos',1789],['Copeiro',1800],['Supervisor de vendas',3000],['Empregada doméstica',1700],['Agente comunitário de saúde',3242],['Cabeleireiro',1750],['Babá',1757],['Guia turístico',2182],['Operador de caixa',1835],['Assistente administrativo',2200],['Auxiliar administrativo',1972],['Recepcionista',1804],['Almoxarife',2073],['Estoquista',1959],['Assistente financeiro',2350],['Assistente de RH',2200],['Office boy',1716],['Conferente',2155],['Fiscal de caixa',2201],['Mecânico',2010],['Mecânico de manutenção',2990],['Eletricista de manutenção',2922],['Mecânico de caminhão',2644],['Técnico em refrigeração',2000],['Vaqueiro',2125],['Jardineiro',1838],['Tratador de animais',1939],['Enfermeiro',4239],['Desenvolvedor full stack',7453],['Farmacêutico',4722],['Contador',4500],['Analista financeiro',4000],['Nutricionista',3961],['Designer',2800],['Advogado',4200],['Coordenador pedagógico',3450],['Chefe de cozinha',2600],['Engenheiro civil',10475],['Social media',2300],['Professor',3710],['Fisioterapeuta',3319],['Assistente social',3500],['Biomédico',3184],['Psicólogo',3563],['Pedagogo',2722],['Médico',16588],['Médico veterinário',4182],['Dentista',5000],['Arquiteto',6000],['Economista',6350],['Cientista de dados',7420],['Analista de dados',6983],['Fonoaudiólogo',4553],['Técnico de enfermagem',2428],['Técnico de segurança do trabalho',3899],['Auxiliar de enfermagem',2358],['Técnico em edificações',3166],['Comprador',3971],['Programador',4237],['Vendedor externo',2000],['Técnico em mecânica',3164],['Técnico químico',2947],['Técnico em radiologia',2788],['Editor de vídeo',2500],['Instrutor de autoescola',2221],['Gerente administrativo',3242],['Gerente de loja',2582],['Analista de marketing',4000],['Gerente comercial',3242],['Gerente financeiro',4863],['Gerente de TI',11500],['Analista administrativo',4000],['Analista de RH',3800],['Secretária executiva',1977],['Analista de infraestrutura',3000],['Operador de negócios',1980],['Analista de logística',3500],['Orientador educacional',2174],['Redator',2200],['Analista fiscal',3500],['Analista de PCP',4070],['Publicitário',2700],['Analista de crédito',3500],['Educador físico',3045],['Analista de segurança da informação',7800],['Engenheiro de produção',11626],['Analista de QA',6000],['Engenheiro de software',12600],['Engenheiro mecânico',12500],['Engenheiro DevOps',12000],['Instrutor de treinamento',2352],['Engenheiro de segurança do trabalho',12000],['Engenheiro de dados',8693],['Analista de cobrança',2398],['Gerente jurídico',6500],['Instrutor de artes marciais',3247],['Analista de estoque',3000],['Engenheiro agrônomo',8806],['Analista de documentação',3966],['Arquiteto de software',14350],['Professor de educação física',3485],['Secretária escolar',2230],['Coordenador de qualidade',10561],['Psicopedagogo',3000],['Treinador de futebol',3000],['Terapeuta ocupacional',4092],['Administrador de redes',4076],['Analista de abastecimento',5492],['Diretor de arte',4192],['Designer de produto',4500],['Gerente de pesquisa clínica',8500],['Analista de assuntos regulatórios',6416],['Analista de sustentabilidade',10302],['Psicólogo organizacional',3955],['Responsável técnico de laboratório',4081],['Médico do trabalho',15000],['Revisor de texto',2338],['Analista de relações com investidores',7660],['Curador de conteúdo',3533],['Pesquisador em ciências sociais e humanas',5042],['Especialista em P&D de cosméticos',7696],['Tecnólogo mecânico',4241],['Tecnólogo em processos químicos',4080],['Maestro',2500],['Analista de engenharia clínica',8117],['Psiquiatra',13406],['Professor de sociologia',5308],['Analista de geoprocessamento',10302],['Antropólogo',7060],['SDR',2035],['Executivo de contas',1958],['Assistente de controle de qualidade',2400],['Técnico de suporte de TI',2213],['Técnico em logística',2582],['Inspetor de alunos',1837],['Recreador',1824],['Analista de qualidade',3564],['Analista de customer success',2100],['Técnico em patologia clínica',1973],['Planejador de produção',3323],['Técnico eletrônico',2320],['Consultor técnico de vendas',3087],['Assistente jurídico',2107],['Técnico em manutenção de computadores',2184],['Técnico de redes de fibra óptica',1850],['Técnico de manutenção',3085],['Organizador de eventos',2697],['Oficineiro',2499],['Técnico em telecomunicações',2000],['Técnico agrícola',3170],['Analista de comércio exterior',4600],['Programador de manutenção',4039],['Agente de viagens',2145],['Propagandista farmacêutico',5670],['Técnico em nutrição',2600],['Analista de PCM',3643],['Desenhista projetista mecânico',4500],['Recrutador',2643],['Técnico de frota',2505],['Professor de cursos livres',3000],['Técnico em mecatrônica',3797],['Supervisor de compras',4000],['Técnico de comunicação de dados',1759],['Técnico agropecuário',3000],['Desenhista técnico',2580],['Analista de sinistros',2700],['Técnico em contabilidade',3700],['Visual merchandiser',2274],['Programador CNC',4001],['Projetista de instalações',3529],['Técnico de sistemas audiovisuais',2684],['Técnico em geoprocessamento',2553],['Gerente de contabilidade',4069],['Operador de máquinas fixas',2297],['Ajustador mecânico',2408],['Auxiliar de laboratório físico-químico',2045],['Pintor industrial',2341],['Operador de dobradeira',2400],['Operador de centro de usinagem CNC',2911],['Polidor',2500],['Estofador',2270],['Torneiro CNC',2939],['Operador de guindauto',3438],['Prensista',2354],['Operador de extrusora',2355],['Fundidor',2495],['Operador de envase',2219],['Galvanizador',2281],['Amostrador',1800],['Operador de grua',3128],['Operador de rotulagem',2081],['Manipulador de cosméticos',2000],['Operador de retífica',2400],['Oxicortador',2500],['Polidor de joias',2000],['Líder de solda',5590],['Curtidor de couro',1917],['Preparador de matriz de corte e vinco',2176],['Fundidor de joias',2500],['Analista comercial',4274],['Coordenador de vendas',3467],['Gerente de produção',3800],['Coordenador de marketing',7000],['Coordenador de RH',6500],['Gerente de logística',4086],['Coordenador de manutenção',8117],['Gerente de projetos',12500],['Analista de e-commerce',2500],['Gerente de construção civil',5000],['Analista de compliance',5164],['Gerente de serviços de saúde',6000],['Coordenador de departamento pessoal',4000],['Analista de riscos',4839],['Gerente de compras',6000],['Diretor administrativo',6001],['Product owner',19000],['CEO',5000],['Analista de comunicação',4076],['Gerente de serviços sociais',4860],['Diretor comercial',32700],['Coordenador de comunicação',7208],['Gerente de hotel',3033],['Coordenador de suporte',7500],['Coordenador de suprimentos',7000],['Diretor financeiro',7900],['Coordenador de relações institucionais',6285],['Diretor de marketing',10000],['Coordenador de cobrança',4021],['Diretor de TI',40000],['Gerente de segurança da informação',19355],['Head de RH',35000],['Diretor industrial',25000],['Internacionalista',7098],['Encarregado de proteção de dados (DPO)',7202],['Diretor de fazenda',5349],['Oficial de manutenção predial',1953],['Auxiliar de manutenção',1901],['Fiscal de loja',2001],['Vendedor porta a porta',1789],['Auxiliar de lavanderia',1800],['Auxiliar de laboratório',1804],['Educador social',2192],['Manipulador de farmácia',1944],['Coordenador de segurança',3109],['Panfleteiro',1994],['Mordomo',2050],['Assistente de logística',2025],['Analista de atendimento',1621],['Armazenista',1935],['Auxiliar de expedição',2096],['Supervisor administrativo',3133],['Atendente de consultório',1800],['Assistente de cobrança',1688],['Auxiliar de faturamento',2355],['Analista de departamento pessoal',3500],['Líder de logística',4127],['Operador de pesagem',2073],['Supervisor de atendimento',2900],['Assistente de importação e exportação',2200],['Encarregado de estoque',3200],['Supervisor de crédito e cobrança',2069],['Assistente de cobrança externa',1760],['Concierge',2108],['Supervisor de contas a pagar e receber',4000],['Eletricista de veículos pesados',2545],['Supervisor de manutenção',4930],['Lubrificador',2500],['Supervisor de manutenção eletromecânica',5000],['Encarregado de plantio',3000],['Capataz',3173]].sort((a,b)=>a[0].localeCompare(b[0],'pt-BR'));
+function tabela(){const q=norm(document.getElementById('filtro').value),el=document.getElementById('tabela');
+if(!q){el.innerHTML='<div class="empty">Digite uma profissão e toque em Buscar.</div>';return}
+const l=oficial.filter(r=>norm(r[0]).includes(q)),max=Math.max(...l.map(r=>r[1]));
+el.innerHTML=l.length?`<p class="sub">${l.length} encontrada(s)</p>`+l.map(r=>`<div class="result"><strong>${r[0]}</strong><div>${money(r[1])} por mês</div><div class="bar"><span style="width:${r[1]/max*100}%"></span></div></div>`).join(''):'<div class="empty">Essa profissão ainda não está na tabela. Tente outro nome.</div>'}
+document.getElementById('buscarProf').onclick=tabela;
+document.getElementById('filtro').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();tabela()}});
+oficial.forEach(r=>{const o=document.createElement('option');o.value=r[0];document.getElementById('lista').appendChild(o)});tabela();
+const contrat=[['Alimentador de máquina automática',1261003],['Auxiliar de limpeza',1255453],['Vendedor',1012878],['Ajudante de obras',807604],['Balconista',739365],['Fiscal de caixa',726125]];
+document.getElementById('grafico').innerHTML=contrat.map(([n,v])=>`<div class="result"><div>${n}: <b>${v.toLocaleString('pt-BR')}</b></div><div class="bar"><span style="width:${v/contrat[0][1]*100}%"></span></div></div>`).join('');
+let certeza=false;
+document.getElementById('apagar').onclick=e=>{const b=e.target;if(!certeza){certeza=true;b.textContent='Toque de novo para confirmar';setTimeout(()=>{certeza=false;b.textContent='Apagar meus cadastros deste aparelho'},4000);return}
+certeza=false;localStorage.removeItem(key);records=[...demo];document.getElementById('salaryForm').reset();document.getElementById('results').innerHTML='<div class="empty">Faça uma pesquisa para ver os resultados.</div>';document.getElementById('comparison').innerHTML='<div class="empty">Informe um cargo para comparar.</div>';document.getElementById('painel').innerHTML='<div class="empty">Pesquise uma profissão. Os gráficos e números só aparecem depois da pesquisa.</div>';document.getElementById('ref').hidden=true;b.textContent='Apagar meus cadastros deste aparelho';toast('Cadastros apagados deste aparelho.')};
+states.forEach(x=>document.getElementById('pUF').add(new Option(x,x)));
+const vazio=t=>`<div class="empty">${t}</div>`;
+function painelSal(a){if(!a.length)return vazio('Nenhum cadastro seu para este filtro.');
+const n=a.length,max=a[n-1],med=(a[Math.floor((n-1)/2)]+a[Math.ceil((n-1)/2)])/2,media=a.reduce((x,y)=>x+y,0)/n;
+return `<h3>Painel de salários</h3><p class="sub">${n} participante(s) cadastrado(s) neste aparelho${n<5?'. Poucos dados: não representa a profissão.':''}</p>`+[['Menor',a[0]],['Médio',media],['Mediana',med],['Maior',max]].map(([t,x])=>`<div class="row"><span>${t}</span><b>${money(x)}</b></div><div class="bar"><span style="width:${x/max*100}%;background:#e5a800"></span></div>`).join('')}
+document.getElementById('pBtn').onclick=()=>{const v=id=>document.getElementById(id).value,q=norm(v('pProf')),uf=v('pUF'),cid=norm(v('pCid')),el=document.getElementById('painel');
+if(!q){toast('Digite uma profissão.');return}
+const o=oficial.find(r=>norm(r[0])===q)||oficial.find(r=>norm(r[0]).includes(q)),nome=o?o[0]:v('pProf').trim();
+const c=contrat.find(r=>norm(r[0])===norm(nome));
+const meus=records.filter(r=>!demo.some(d=>JSON.stringify(d)===JSON.stringify(r))&&norm(r.cargo)===norm(nome)&&(!uf||r.estado===uf)&&(!cid||norm(r.cidade)===cid)&&(!v('pNivel')||r.nivel===v('pNivel'))&&(!v('pModo')||r.modo===v('pModo')));
+const meu=c2=>records.filter(r=>!demo.some(d=>JSON.stringify(d)===JSON.stringify(r))&&norm(r.cargo)===norm(nome)&&norm(r.cidade)===c2&&(!v('pNivel')||r.nivel===v('pNivel'))&&(!v('pModo')||r.modo===v('pModo'))).map(r=>Number(r.salario));
+const media=a=>a.length?money(a.reduce((x,y)=>x+y,0)/a.length)+` (${a.length} cadastro(s))`:'sem cadastro';
+const ord=meus.map(r=>Number(r.salario)).sort((a,b)=>a-b),qt=f=>{const k=(ord.length-1)*f,l=Math.floor(k);return ord[l]+(ord[Math.ceil(k)]-ord[l])*(k-l)};
+const ben=meus.map(r=>r.beneficios).filter(Boolean);
+let extra=`<h3>Faixa salarial</h3>${ord.length>=5?[['25% ganham até',.25],['Metade ganha até',.5],['75% ganham até',.75]].map(([t,f])=>`<div class="row"><span>${t}</span><b>${money(qt(f))}</b></div>`).join(''):vazio(`Aparece a partir de 5 cadastros. Há ${ord.length}.`)}${ben.length?`<p class="sub">Benefícios informados: ${ben.map(esc).join('; ')}</p>`:''}`;
+const c2=norm(v('pCid2'));if(c2)extra+=`<h3>Comparação entre cidades</h3>${cid?[[v('pCid'),meu(cid)],[v('pCid2'),meu(c2)]].map(([t,a])=>`<div class="row"><span>${esc(t)}</span><b>${media(a)}</b></div>`).join(''):vazio('Preencha também o campo Cidade.')}`;
+const ufR=ufSalario(nome,uf);
+el.innerHTML=`<h2 style="display:flex;align-items:center;gap:8px">${esc(nome)}<button onclick="toggleFav('${nome.replace(/'/g,"\\'")}');this.textContent=isFav('${nome.replace(/'/g,"\\'")}')?'★':'☆'" style="border:0;background:none;font-size:24px;cursor:pointer;color:#ffc933;padding:0">${isFav(nome)?'★':'☆'}</button></h2>
+<div class="card oficial"><span class="selo roxo">Dado oficial (CAGED)</span><div class="stats"><div class="stat"><strong>${o?money(o[1]):'Sem dado'}</strong>salário de admissão, Brasil</div>${uf&&ufR?`<div class="stat"><strong>${money(ufR.s)}</strong>salário em ${uf}</div>`:''}</div><p class="note">Fonte: Benway, Novo CAGED (nov/2025–out/2026, CC BY 4.0).</p>
+${renderAdmDesl(nome,uf)}
+${renderUfTable(nome,uf)}
+<h3>Carteira assinada, Brasil, 2026</h3>${c?`<div>Entraram: <b>${c[1].toLocaleString('pt-BR')}</b></div><div class="bar"><span style="width:100%"></span></div><p class="note">Fonte: salario.com.br, Novo CAGED.</p>`:vazio('Entradas: sem dado.')}${vazio('Saídas: sem dado.')}</div>
+<div class="card local"><span class="selo amarelo">Cadastros neste aparelho</span><p><b>Não é média oficial.</b> Estes cadastros ficam só neste navegador.</p>${painelSal(ord)}${extra}</div>
+<div class="card"><h2>Aumento do salário</h2>${vazio('Sem dado. Falta o valor do ano anterior.')}</div>
+<div class="card"><h2>Último concurso</h2>${vazio('Sem dado deste cargo. Para cargo público, abra os dados de referência: o CNU é de 2025.')}</div>`;document.getElementById('ref').hidden=false};
+document.getElementById('pProf').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();document.getElementById('pBtn').click()}});
+const varia=[['Técnico em Estética',2262.79,5.6],['Técnico em Segurança do Trabalho',3929.49,5.2],['Analista de Logística (nível médio)',2209.85,4.9],['Técnico de Enfermagem',2528.46,4.1],['Eletrotécnico',3323.85,3.9],['Técnico em Administração',3020.22,-2.5]];
+document.getElementById('variacao').innerHTML=varia.map(([n,v,d])=>`<div class="result"><div>${n}</div><div><b>${money(v)}</b> <b style="color:${d>0?'#1565d8':'#c75a00'}">${d>0?'▲ +':'▼ −'}${Math.abs(d).toLocaleString('pt-BR')}%</b></div><div class="bar" style="position:relative"><span style="position:absolute;width:${Math.abs(d)/6*50}%;${d>0?'left:50%':'right:50%'};background:${d>0?'#1565d8':'#f57c00'}"></span></div></div>`).join('');
+const cnu=[['Cultura e Educação',69507,130],['Regulação (nível médio)',177598,340],['Saúde (nível médio)',37075,168],['Justiça e Defesa',54029,250],['Ciências, Dados e Tecnologia',35834,212],['Seguridade Social',127970,789],['Desenvolvimento Socioeconômico',44441,286],['Administração',173829,1171],['Engenharias e Arquitetura',41245,306]].map(([n,i,v])=>[n,i/v]).sort((a,b)=>b[1]-a[1]);
+document.getElementById('cnu').innerHTML=cnu.map(([n,r])=>`<div class="result"><div>${n}: <b>${Math.round(r)} por vaga</b></div><div class="bar"><span style="width:${r/cnu[0][1]*100}%"></span></div></div>`).join('');
+const cadKey='salarioBrasilCadastro';
+function checkCadastro(){const cad=JSON.parse(localStorage.getItem(cadKey)||'null');if(cad){document.getElementById('cadastroOverlay').style.display='none';const emailField=document.getElementById('qEmail');if(emailField){emailField.value=cad.email;emailField.parentElement.style.display='none'}updateUsage();return}document.getElementById('cadastroOverlay').style.display='flex'}
+document.getElementById('cadBtn').onclick=()=>{const nome=document.getElementById('cadNome').value.trim();const email=document.getElementById('cadEmail').value.trim().toLowerCase();const errEl=document.getElementById('cadErro');if(!nome){errEl.textContent='Digite seu nome.';errEl.style.display='block';return}if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){errEl.textContent='Digite um e-mail válido.';errEl.style.display='block';return}localStorage.setItem(cadKey,JSON.stringify({nome,email,data:new Date().toISOString()}));document.getElementById('cadastroOverlay').style.display='none';const emailField=document.getElementById('qEmail');if(emailField){emailField.value=email;emailField.parentElement.style.display='none'}updateUsage();toast('Bem-vindo, '+nome+'!')};
+checkCadastro();renderFavs();
+// Pix BR Code generator
+function pixCRC16(str){let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function pixTLV(id,val){return id+String(val.length).padStart(2,'0')+val}
+function pixPayload(){const gui=pixTLV('00','BR.GOV.BCB.PIX')+pixTLV('01','deatonescola@gmail.com');const mai=pixTLV('26',gui);const p='0002010211'+mai+pixTLV('52','0000')+pixTLV('53','986')+pixTLV('54','9.90')+pixTLV('58','BR')+pixTLV('59','SALARIO BRASIL')+pixTLV('60','BRASILIA')+pixTLV('62',pixTLV('05','***'))+'6304';return p+pixCRC16(p)}
+const pixCode=pixPayload();
+// Render QR Code via API
+(function(){var img=document.getElementById('pixQr');if(img)img.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(pixCode)})();
+// Pix copy-paste button
+const pixEl=document.getElementById('pixKey');
+if(pixEl){pixEl.parentElement.insertAdjacentHTML('afterend',`<div style="margin-top:10px"><button onclick="navigator.clipboard.writeText('${pixCode}');toast('Pix copia e cola copiado! Cole no app do seu banco.')" style="width:100%;border:1px solid var(--green);background:var(--mint);color:var(--green);border-radius:8px;padding:10px;cursor:pointer;font-size:13px;font-weight:700">Copiar Pix copia e cola</button></div>`)}
+</script>
+</body></html>

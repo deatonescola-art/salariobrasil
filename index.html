@@ -3,8 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salário Brasil — Salários por Profissão com Dados Oficiais CAGED</title>
-<meta name="description" content="Descubra salários de 307 profissões em todos os estados do Brasil. Dados oficiais do Novo CAGED: mediana salarial, admissões e desligamentos. Grátis.">
+<title>Salário Brasil — Pesquisa Salarial de 307 Profissões | Dados Oficiais CAGED e RAIS 2025</title>
+<meta name="description" content="Descubra salários de 307 profissões em todos os estados do Brasil. Dados oficiais do Novo CAGED e RAIS 2025: mediana salarial, admissões, desligamentos e remuneração por setor. Grátis.">
+<meta name="keywords" content="salário, profissão, CAGED, RAIS, pesquisa salarial, quanto ganha, salário por estado, salário Brasil, emprego, CLT, admissão">
+<meta name="author" content="Vanessa Aton">
+<meta property="og:title" content="Salário Brasil — Pesquisa Salarial de 307 Profissões">
+<meta property="og:description" content="Descubra salários de 307 profissões em todos os estados do Brasil. Dados oficiais do Novo CAGED e RAIS 2025.">
+<meta property="og:url" content="https://salariobrasil.vercel.app">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#2b2a8c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Salário Brasil">
@@ -121,7 +128,7 @@ summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:46px}
   </div>
   <div class="field" id="emailField"><label for="qEmail">Seu e-mail (para pesquisas grátis)</label><input id="qEmail" type="email" placeholder="seu@email.com" style="text-transform:lowercase"></div>
   <button class="primary" id="searchBtn">Pesquisar salários</button>
-  <p class="note" id="usage">Você tem 5 pesquisas grátis por e-mail. Assine o Premium para pesquisas ilimitadas.</p>
+  <p class="note" id="usage"></p>
  </div>
  <div class="card"><h2>Salário por profissão</h2><p class="sub">307 profissões. Mediana do salário de admissão CLT no Brasil. Fonte: Benway, com dados do Novo CAGED (CC BY 4.0).</p><input id="filtro" type="search" aria-label="Buscar profissão" placeholder="Digite a profissão" list="lista"><datalist id="lista"></datalist><button class="primary" id="buscarProf" style="margin:10px 0">Buscar profissão</button><div id="tabela" aria-live="polite"></div></div>
  <div class="card"><h2>Profissões que mais contrataram em 2026</h2><p class="sub">Contratações com carteira assinada. Fonte: salario.com.br, com dados do Novo CAGED. Não mostra saídas nem concursos.</p><div id="grafico"></div></div>
@@ -188,7 +195,9 @@ summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:46px}
  <p><b>Onde fica:</b> no armazenamento do navegador ou do app. Quem usar este aparelho pode ver os cadastros.</p>
  <p><b>Compartilhamento:</b> não há. O local de trabalho não aparece nos resultados.</p>
  <p><b>Seus direitos (LGPD):</b> você pode apagar seus cadastros pelo botão desta tela. A contagem de pesquisas continua guardada.</p>
- <p class="note">Versão de dezembro de 2026. Antes de lançar com dados online, inclua o responsável pelo app e um e-mail de contato e peça revisão de um advogado.</p></div>
+ <p><b>Responsável:</b> Vanessa Aton</p>
+ <p><b>Contato:</b> deatonescola@gmail.com</p>
+ <p class="note">Versão de dezembro de 2026.</p></div>
  <div class="card"><h2>Termos de uso</h2><ul>
  <li>Cadastre só informações verdadeiras e sobre você.</li>
  <li>Não escreva nomes, documentos, telefones ou informações confidenciais.</li>
@@ -231,13 +240,13 @@ const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximum
 let toastT;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',3500)}
 const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 function save(){localStorage.setItem(key,JSON.stringify(records))}
-function updateUsage(){if(premium){document.getElementById('usage').textContent='Premium ativo — pesquisas ilimitadas.';return}const email=getUserEmail();if(email){const used=getEmailUsage(email);const rest=Math.max(0,5-used);document.getElementById('usage').textContent=`Você tem ${rest} de 5 pesquisas grátis restantes.`}else{document.getElementById('usage').textContent='5 pesquisas grátis por e-mail. Assine o Premium para ilimitadas.'}}
+function updateUsage(){}
 function showResults(list){const el=document.getElementById('results');if(!list.length){el.innerHTML='<div class="empty">Nenhum cadastro encontrado. Tente ampliar os filtros.</div>';return}
 el.innerHTML=list.map(r=>`<div class="result"><strong>${esc(r.cargo)}</strong><div>${esc(r.cidade)} / ${esc(r.estado)} · ${esc(r.vinculo||'Vínculo não informado')}</div><div class="tag">${money(Number(r.salario))} por mês</div><div class="tag">${esc(r.tempo||'Tempo não informado')}</div><div class="note">Cadastro colaborativo ou demonstração</div></div>`).join('')}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
 function getUserEmail(){const cad=JSON.parse(localStorage.getItem('salarioBrasilCadastro')||'null');if(cad)return cad.email;const el=document.getElementById('qEmail');return el?el.value.trim().toLowerCase():''}
-document.getElementById('searchBtn').onclick=()=>{const email=getUserEmail();if(!premium&&!email){toast('Faça o cadastro primeiro.');return}if(!premium){const used=getEmailUsage(email);if(used>=5){toast('Limite de 5 pesquisas grátis atingido. Assine o Premium!');document.querySelector('[data-tab="premium"]').click();return}setEmailUsage(email,used+1)}updateUsage();
+document.getElementById('searchBtn').onclick=()=>{
 const c=norm(document.getElementById('qCargo').value),e=document.getElementById('qEstado').value,city=norm(document.getElementById('qCidade').value),company=norm(document.getElementById('qEmpresa').value);
 showResults(records.filter(r=>(!c||norm(r.cargo).includes(c))&&(!e||r.estado===e)&&(!city||norm(r.cidade).includes(city))&&(!company||norm((r.empresa||'')).includes(company))))};
 document.getElementById('salaryForm').addEventListener('submit',e=>{e.preventDefault();const val=Number(document.getElementById('salario').value);if(!Number.isFinite(val)||val<=0){toast('Informe um salário maior que zero.');return}const r={nivel:document.getElementById('fNivel').value,modo:document.getElementById('fModo').value,beneficios:document.getElementById('fBen').value.trim(),cargo:document.getElementById('cargo').value.trim(),salario:Number(document.getElementById('salario').value),estado:document.getElementById('estado').value,cidade:document.getElementById('cidade').value.trim(),empresa:document.getElementById('empresa').value.trim(),tempo:document.getElementById('tempo').value,vinculo:document.getElementById('vinculo').value,jornada:document.getElementById('jornada').value};records.push(r);save();e.target.reset();toast('Cadastro adicionado a este navegador. Obrigado por contribuir!');document.querySelector('[data-tab="buscar"]').click()});

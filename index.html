@@ -158,44 +158,24 @@ summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:46px}
  </div>
 </section>
 <section id="premium" class="panel">
- <div class="card"><h2>Salário Brasil Premium</h2><p class="sub">Desbloqueie pesquisas ilimitadas e todos os recursos do app.</p>
- <div class="stats"><div class="stat"><strong>5</strong>pesquisas grátis</div><div class="stat"><strong>R$ 9,90</strong>por mês</div></div>
- <h3 style="margin:16px 0 8px">O que você ganha:</h3>
- <ul style="margin:0 0 16px;padding-left:20px;line-height:2">
-  <li><b>Pesquisas ilimitadas</b> de salários</li>
-  <li><b>Salário por estado</b> — 27 estados com dados oficiais</li>
-  <li><b>Comparar profissões</b> lado a lado</li>
-  <li><b>Ranking completo</b> dos estados que pagam mais</li>
-  <li><b>Admissões e desligamentos</b> detalhados</li>
-  <li><b>Favoritos ilimitados</b></li>
- </ul>
- <div class="card" style="background:#fffbe6;border:2px solid #ffc933;text-align:center;padding:20px">
-  <h3 style="margin:0 0 8px">Pague via Pix — R$ 9,90/mês</h3>
-  <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Pague o Pix e envie o comprovante para receber seu código.</p>
-  <div style="background:#fff;border-radius:12px;padding:16px;margin:0 auto 12px;max-width:300px">
-   <img id="pixQr" width="200" height="200" style="margin:0 auto 12px;border-radius:8px;display:block" alt="QR Code Pix">
-   <p style="margin:0;font-size:14px"><b>Chave Pix (e-mail):</b></p>
-   <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
-    <code id="pixKey" style="flex:1;background:var(--mint);padding:8px 12px;border-radius:8px;font-size:14px;word-break:break-all">deatonescola@gmail.com</code>
-    <button onclick="navigator.clipboard.writeText('deatonescola@gmail.com');toast('Chave Pix copiada!')" style="border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font-size:13px;white-space:nowrap">Copiar</button>
-   </div>
-   <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">Valor: <b>R$ 9,90</b> • Nome: Salário Brasil Premium</p>
-  </div>
-  <div style="background:#f6f5fc;border-radius:12px;padding:16px;margin:0 auto 12px;max-width:300px;text-align:left">
-   <p style="margin:0 0 8px;font-weight:700;font-size:14px">Como ativar:</p>
-   <ol style="margin:0;padding-left:20px;font-size:13px;line-height:1.8;color:var(--ink)">
-    <li>Escaneie o QR Code ou copie a chave Pix</li>
-    <li>Pague <b>R$ 9,90</b> no app do banco</li>
-    <li>Envie o comprovante para <b>deatonescola@gmail.com</b></li>
-    <li>Receba seu <b>código de ativação</b> por e-mail</li>
-   </ol>
-  </div>
-  <div style="margin:12px auto;max-width:300px">
-   <label for="codigoAtivacao" style="font-size:13px;font-weight:700;display:block;text-align:left;margin-bottom:4px">Já tem o código? Cole aqui:</label>
-   <input id="codigoAtivacao" type="text" placeholder="CÓDIGO DE ATIVAÇÃO" style="width:100%;padding:14px;border:2px solid var(--line);border-radius:8px;font-size:16px;text-align:center;letter-spacing:3px;text-transform:uppercase;box-sizing:border-box">
-   <p id="codigoErro" style="margin:6px 0 0;font-size:12px;color:#c75a00;display:none">Código inválido.</p>
-  </div>
-  <p style="margin:12px 0 0;font-size:12px;color:var(--muted)">Após o pagamento, você recebe o código em até 24h.</p>
+ <div class="card"><h2>Salário Brasil Premium</h2><p class="sub">Recursos exclusivos para quem quer ir além.</p>
+ <div class="card" style="background:#fffbe6;border:2px solid #ffc933;text-align:center;padding:24px">
+  <h3 style="margin:0 0 12px;font-size:20px">Em breve</h3>
+  <p style="margin:0 0 16px;color:var(--muted);font-size:15px">Estamos preparando o plano Premium com recursos exclusivos.</p>
+  <ul style="margin:0 0 16px;padding-left:20px;line-height:2;text-align:left">
+   <li><b>Pesquisas ilimitadas</b> de salários</li>
+   <li><b>Salário por estado</b> — 27 estados com dados oficiais</li>
+   <li><b>Comparar profissões</b> lado a lado</li>
+   <li><b>Ranking completo</b> dos estados que pagam mais</li>
+   <li><b>Admissões e desligamentos</b> detalhados</li>
+   <li><b>Favoritos ilimitados</b></li>
+  </ul>
+  <p style="margin:0;font-size:14px;color:var(--muted)">Fique atento — em breve você poderá assinar.</p>
+ </div>
+ <div style="margin:16px auto;max-width:300px">
+  <label for="codigoAtivacao" style="font-size:13px;font-weight:700;display:block;text-align:left;margin-bottom:4px">Já tem um código? Cole aqui:</label>
+  <input id="codigoAtivacao" type="text" placeholder="CÓDIGO DE ATIVAÇÃO" style="width:100%;padding:14px;border:2px solid var(--line);border-radius:8px;font-size:16px;text-align:center;letter-spacing:3px;text-transform:uppercase;box-sizing:border-box">
+  <p id="codigoErro" style="margin:6px 0 0;font-size:12px;color:#c75a00;display:none">Código inválido.</p>
  </div>
  </div>
 </section>
@@ -214,7 +194,8 @@ summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:46px}
  <li>Não escreva nomes, documentos, telefones ou informações confidenciais.</li>
  <li>Não use o app para identificar ou expor outras pessoas.</li>
  <li>Os valores são referência, não garantia de salário nem piso da categoria.</li>
- <li>Este é um protótipo e pode ter erros. O Premium é só demonstração e não cobra nada.</li></ul></div>
+ <li>Este é um protótipo e pode ter erros.</li>
+ <li>O plano Premium está em desenvolvimento. Quando disponível, os termos serão atualizados.</li></ul></div>
 </section>
 </main>
 <div id="toast" role="status"></div>
@@ -332,15 +313,5 @@ const raisUF={AC:4232,AL:3573,AP:5221,AM:4228,BA:3647,CE:3566,DF:7361,ES:3837,GO
 const raisSetor=[['Administração Pública',6953],['Atividades Financeiras',9791],['Informação e Comunicação',7160],['Indústrias Extrativas',9039],['Eletricidade e Gás',9293],['Atividades Profissionais e Técnicas',5063],['Educação',5698],['Indústrias de Transformação',4265],['Construção',3451],['Comércio',3064],['Alojamento e Alimentação',2435],['Saúde e Serviços Sociais',4022],['Transporte e Armazenagem',4057],['Agropecuária',3081],['Outros Serviços',3410]].sort((a,b)=>b[1]-a[1]);
 const raisBrasil=4434;
 function renderRais(uf){const ufVal=uf?raisUF[uf]:null;const max=raisSetor[0][1];let h=`<div class="card oficial" style="border-left-color:#1565d8"><span class="selo" style="background:#1565d8;color:#fff">RAIS 2025 — Remuneração média</span><div class="stats"><div class="stat"><strong>${money(raisBrasil)}</strong>média Brasil</div>${ufVal?`<div class="stat"><strong>${money(ufVal)}</strong>média ${uf}</div>`:''}</div>`;h+=`<h3>Remuneração por setor econômico</h3><p class="sub">Remuneração real média em dez/2025. Fonte: RAIS/MTE, divulgação abr/2026.</p>`;h+=raisSetor.map(([n,v])=>`<div class="row"><span>${n}</span><b>${money(v)}</b></div><div class="bar"><span style="width:${v/max*100}%;background:#1565d8"></span></div>`).join('');h+=`<p class="note">Fonte: RAIS 2025, Ministério do Trabalho e Emprego. Divulgação: Abril de 2026.</p></div>`;return h}
-// Pix BR Code generator
-function pixCRC16(str){let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=c&0x8000?(c<<1)^0x1021:c<<1;c&=0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
-function pixTLV(id,val){return id+String(val.length).padStart(2,'0')+val}
-function pixPayload(){const gui=pixTLV('00','BR.GOV.BCB.PIX')+pixTLV('01','deatonescola@gmail.com');const mai=pixTLV('26',gui);const p='0002010211'+mai+pixTLV('52','0000')+pixTLV('53','986')+pixTLV('54','9.90')+pixTLV('58','BR')+pixTLV('59','SALARIO BRASIL')+pixTLV('60','BRASILIA')+pixTLV('62',pixTLV('05','***'))+'6304';return p+pixCRC16(p)}
-const pixCode=pixPayload();
-// Render QR Code via API
-(function(){var img=document.getElementById('pixQr');if(img)img.src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(pixCode)})();
-// Pix copy-paste button
-const pixEl=document.getElementById('pixKey');
-if(pixEl){pixEl.parentElement.insertAdjacentHTML('afterend',`<div style="margin-top:10px"><button onclick="navigator.clipboard.writeText('${pixCode}');toast('Pix copia e cola copiado! Cole no app do seu banco.')" style="width:100%;border:1px solid var(--green);background:var(--mint);color:var(--green);border-radius:8px;padding:10px;cursor:pointer;font-size:13px;font-weight:700">Copiar Pix copia e cola</button></div>`)}
 </script>
 </body></html>
